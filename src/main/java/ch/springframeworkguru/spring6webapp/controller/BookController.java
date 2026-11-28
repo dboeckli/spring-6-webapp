@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 @RequiredArgsConstructor
@@ -14,7 +14,7 @@ public class BookController {
 
 	private final BookService bookService;
 
-	@RequestMapping("/books")
+	@GetMapping("/books")
 	public String getBooks(Model model) {
 		log.info("Books requested");
 		model.addAttribute("books", bookService.getBooks());

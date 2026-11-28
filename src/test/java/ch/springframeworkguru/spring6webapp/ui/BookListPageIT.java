@@ -38,7 +38,7 @@ class BookListPageIT {
 	WebDriverWait wait;
 
 	@BeforeEach
-	public void setUp() {
+	void setUp() {
 		ChromeOptions options = new ChromeOptions();
 		options.addArguments("--headless"); // Run in headless mode
 		webDriver = new ChromeDriver(options);
@@ -46,7 +46,7 @@ class BookListPageIT {
 	}
 
 	@AfterEach
-	public void tearDown() {
+	void tearDown() {
 		if (webDriver != null) {
 			webDriver.quit();
 		}

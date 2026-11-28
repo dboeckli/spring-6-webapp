@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 @RequiredArgsConstructor
@@ -14,7 +14,7 @@ public class AuthorController {
 
 	private final AuthorService authorService;
 
-	@RequestMapping("/authors")
+	@GetMapping("/authors")
 	public String getAuthors(Model model) {
 		log.info("Authors requested");
 		model.addAttribute("authors", authorService.getAuthors());

@@ -19,12 +19,12 @@ class PublisherTest {
 
 	@Test
 	void testEqualsWithNull() {
-		assertNotEquals(null, publisher1);
+		assertFalse(publisher1.equals(null));
 	}
 
 	@Test
 	void testEqualsWithDifferentClass() {
-		assertNotEquals(new Object(), publisher1);
+		assertFalse(publisher1.equals(new Object()));
 	}
 
 	@Test
@@ -50,6 +50,31 @@ class PublisherTest {
 	void testEqualsWithOneNullId() {
 		publisher1.setId(1L);
 		assertNotEquals(publisher1, publisher2);
+	}
+
+	@Test
+	void testEqualsWithSameInstance() {
+		publisher1.setId(1L);
+		assertEquals(publisher1, publisher1);
+	}
+
+	@Test
+	void testHashCodeWithSameIds() {
+		publisher1.setId(1L);
+		publisher2.setId(1L);
+		assertEquals(publisher1.hashCode(), publisher2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithNullIds() {
+		assertEquals(publisher1.hashCode(), publisher2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithDifferentIds() {
+		publisher1.setId(1L);
+		publisher2.setId(2L);
+		assertNotEquals(publisher1.hashCode(), publisher2.hashCode());
 	}
 
 }
