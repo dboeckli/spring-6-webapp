@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class BookTest {
@@ -20,12 +21,12 @@ class BookTest {
 
 	@Test
 	void testEqualsWithNull() {
-		assertNotEquals(null, book1);
+		assertFalse(book1.equals(null));
 	}
 
 	@Test
 	void testEqualsWithDifferentClass() {
-		assertNotEquals(new Object(), book1);
+		assertFalse(book1.equals(new Object()));
 	}
 
 	@Test
@@ -51,6 +52,31 @@ class BookTest {
 	void testEqualsWithOneNullId() {
 		book1.setId(1L);
 		assertNotEquals(book1, book2);
+	}
+
+	@Test
+	void testEqualsWithSameInstance() {
+		book1.setId(1L);
+		assertEquals(book1, book1);
+	}
+
+	@Test
+	void testHashCodeWithSameIds() {
+		book1.setId(1L);
+		book2.setId(1L);
+		assertEquals(book1.hashCode(), book2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithNullIds() {
+		assertEquals(book1.hashCode(), book2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithDifferentIds() {
+		book1.setId(1L);
+		book2.setId(2L);
+		assertNotEquals(book1.hashCode(), book2.hashCode());
 	}
 
 }

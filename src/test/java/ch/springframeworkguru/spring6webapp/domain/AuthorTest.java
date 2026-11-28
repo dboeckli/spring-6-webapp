@@ -19,12 +19,12 @@ class AuthorTest {
 
 	@Test
 	void testEqualsWithNull() {
-		assertNotEquals(null, author1);
+		assertFalse(author1.equals(null));
 	}
 
 	@Test
 	void testEqualsWithDifferentClass() {
-		assertNotEquals(new Object(), author1);
+		assertFalse(author1.equals(new Object()));
 	}
 
 	@Test
@@ -50,6 +50,31 @@ class AuthorTest {
 	void testEqualsWithOneNullId() {
 		author1.setId(1L);
 		assertNotEquals(author1, author2);
+	}
+
+	@Test
+	void testEqualsWithSameInstance() {
+		author1.setId(1L);
+		assertEquals(author1, author1);
+	}
+
+	@Test
+	void testHashCodeWithSameIds() {
+		author1.setId(1L);
+		author2.setId(1L);
+		assertEquals(author1.hashCode(), author2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithNullIds() {
+		assertEquals(author1.hashCode(), author2.hashCode());
+	}
+
+	@Test
+	void testHashCodeWithDifferentIds() {
+		author1.setId(1L);
+		author2.setId(2L);
+		assertNotEquals(author1.hashCode(), author2.hashCode());
 	}
 
 }
