@@ -1,5 +1,13 @@
 # Spring 6 Web Application
 
+[![Maven Build](https://github.com/dboeckli/spring-6-webapp/actions/workflows/maven-build.yml/badge.svg)](https://github.com/dboeckli/spring-6-webapp/actions/workflows/maven-build.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-webapp&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-webapp)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-webapp&metric=coverage)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-webapp)
+[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-webapp&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-webapp)
+[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-webapp&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-webapp)
+[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-webapp&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-webapp)
+
 ## Overview
 
 This project is a Spring Boot 4 web application. It serves as a template or starting point for building web applications using the Spring Framework
@@ -112,6 +120,12 @@ curl http://localhost:30080/actuator/health
 Development in an isolated Docker sandbox via [opencode-sandbox-kit](https://codeberg.org/dboeckli/opencode-sandbox-kit).
 Prerequisites: `sbx` CLI, secrets (`sbx secret set github` + `sbx secret set github-maven`), IntelliJ-MCP registration
 (`sbx mcp add idea --url http://localhost:64342/stream --skip-ssrf-check`).
+
+Allow the kit sources (GitHub / Codeberg, without cloning):
+
+```powershell
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
+```
 
 ```powershell
 sbx run docker.io/domboeckli/sbx-opencode:latest `
