@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Slf4j
 public class BookController {
 
-	private final BookService bookService;
+    private final BookService bookService;
 
-	@GetMapping("/books")
-	public String getBooks(Model model) {
-		log.info("Books requested");
-		model.addAttribute("books", bookService.getBooks());
-		return "books";
-	}
+    @GetMapping("/books")
+    public String getBooks(Model model) {
+        log.info("Books requested");
+        model.addAttribute("books", bookService.getBooks());
+        return "books";
+    }
 
 }
