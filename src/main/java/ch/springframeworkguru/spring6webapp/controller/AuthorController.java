@@ -12,13 +12,13 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Slf4j
 public class AuthorController {
 
-	private final AuthorService authorService;
+    private final AuthorService authorService;
 
-	@GetMapping("/authors")
-	public String getAuthors(Model model) {
-		log.info("Authors requested");
-		model.addAttribute("authors", authorService.getAuthors());
-		return "authors";
-	}
+    @GetMapping("/authors")
+    public String getAuthors(Model model) {
+        log.info("Authors requested");
+        model.addAttribute("authors", authorService.getAuthors());
+        return "authors";
+    }
 
 }

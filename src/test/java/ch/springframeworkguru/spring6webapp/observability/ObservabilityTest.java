@@ -25,48 +25,48 @@ import static org.junit.jupiter.api.Assertions.*;
 @AutoConfigureTracing
 public class ObservabilityTest {
 
-	@Test
-	void test_logMessage_in_AuthorController_viaLogbackAppender(@Autowired RestTestClient restTestClient) {
-		Logger logger = (Logger) LoggerFactory.getLogger(AuthorController.class);
-		ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
-		listAppender.start();
-		logger.addAppender(listAppender);
+    @Test
+    void test_logMessage_in_AuthorController_viaLogbackAppender(@Autowired RestTestClient restTestClient) {
+        Logger logger = (Logger) LoggerFactory.getLogger(AuthorController.class);
+        ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
+        listAppender.start();
+        logger.addAppender(listAppender);
 
-		restTestClient.get().uri("/authors").exchange().expectStatus().isOk();
+        restTestClient.get().uri("/authors").exchange().expectStatus().isOk();
 
-		List<ILoggingEvent> logEvents = listAppender.list;
-		assertAll(() -> assertNotNull(logEvents), () -> assertEquals(1, logEvents.size()),
-				() -> assertThat(logEvents.getFirst().getFormattedMessage()).isEqualTo("Authors requested"),
-				() -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("traceId")).isNotBlank()
-					.matches("[0-9a-f]{32}"),
-				() -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("spanId")).as("span_id")
-					.isNotBlank()
-					.matches("[0-9a-f]{16}"));
+        List<ILoggingEvent> logEvents = listAppender.list;
+        assertAll(() -> assertNotNull(logEvents), () -> assertEquals(1, logEvents.size()),
+                () -> assertThat(logEvents.getFirst().getFormattedMessage()).isEqualTo("Authors requested"),
+                () -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("traceId")).isNotBlank()
+                    .matches("[0-9a-f]{32}"),
+                () -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("spanId")).as("span_id")
+                    .isNotBlank()
+                    .matches("[0-9a-f]{16}"));
 
-		logger.detachAppender(listAppender);
-		listAppender.stop();
-	}
+        logger.detachAppender(listAppender);
+        listAppender.stop();
+    }
 
-	@Test
-	void test_logMessage_in_BookController_viaLogbackAppender(@Autowired RestTestClient restTestClient) {
-		Logger logger = (Logger) LoggerFactory.getLogger(BookController.class);
-		ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
-		listAppender.start();
-		logger.addAppender(listAppender);
+    @Test
+    void test_logMessage_in_BookController_viaLogbackAppender(@Autowired RestTestClient restTestClient) {
+        Logger logger = (Logger) LoggerFactory.getLogger(BookController.class);
+        ListAppender<ILoggingEvent> listAppender = new ListAppender<>();
+        listAppender.start();
+        logger.addAppender(listAppender);
 
-		restTestClient.get().uri("/books").exchange().expectStatus().isOk();
+        restTestClient.get().uri("/books").exchange().expectStatus().isOk();
 
-		List<ILoggingEvent> logEvents = listAppender.list;
-		assertAll(() -> assertNotNull(logEvents), () -> assertEquals(1, logEvents.size()),
-				() -> assertThat(logEvents.getFirst().getFormattedMessage()).isEqualTo("Books requested"),
-				() -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("traceId")).isNotBlank()
-					.matches("[0-9a-f]{32}"),
-				() -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("spanId")).as("span_id")
-					.isNotBlank()
-					.matches("[0-9a-f]{16}"));
+        List<ILoggingEvent> logEvents = listAppender.list;
+        assertAll(() -> assertNotNull(logEvents), () -> assertEquals(1, logEvents.size()),
+                () -> assertThat(logEvents.getFirst().getFormattedMessage()).isEqualTo("Books requested"),
+                () -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("traceId")).isNotBlank()
+                    .matches("[0-9a-f]{32}"),
+                () -> assertThat(logEvents.getFirst().getMDCPropertyMap().get("spanId")).as("span_id")
+                    .isNotBlank()
+                    .matches("[0-9a-f]{16}"));
 
-		logger.detachAppender(listAppender);
-		listAppender.stop();
-	}
+        logger.detachAppender(listAppender);
+        listAppender.stop();
+    }
 
 }

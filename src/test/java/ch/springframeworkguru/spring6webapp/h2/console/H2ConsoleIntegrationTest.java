@@ -12,15 +12,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 @AutoConfigureRestTestClient
 class H2ConsoleIntegrationTest {
 
-	@Test
-	void h2ConsoleShouldBeAccessible(@Autowired RestTestClient restTestClient) {
-		restTestClient.get()
-			.uri("/h2-console/")
-			.exchange()
-			.expectStatus()
-			.isOk()
-			.expectBody(String.class)
-			.value(body -> assertThat(body).contains("<title>H2 Console</title>"));
-	}
+    @Test
+    void h2ConsoleShouldBeAccessible(@Autowired RestTestClient restTestClient) {
+        restTestClient.get()
+            .uri("/h2-console/")
+            .exchange()
+            .expectStatus()
+            .isOk()
+            .expectBody(String.class)
+            .value(body -> assertThat(body).contains("<title>H2 Console</title>"));
+    }
 
 }
